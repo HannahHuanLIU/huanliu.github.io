@@ -1,41 +1,720 @@
----
-layout: page
-description: "博客页面"
----
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <meta name="description" content="Huan Liu is an Assistant Researcher at Chongqing University working on spatially embodied intelligence, VLA, WAM, and embodied robotics.">
+  <title>Huan Liu — Spatially Embodied Intelligence & Embodied Robotics</title>
+  <style>
+    :root {
+      --paper: #f4f3ed;
+      --paper-2: #ebece5;
+      --white: #fbfaf6;
+      --ink: #192721;
+      --muted: #66736b;
+      --line: #d7ddd4;
+      --green: #315d49;
+      --deep: #203e30;
+      --sage: #dce6db;
+      --gold: #c99e5a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: Inter, "Aptos", "Segoe UI", "PingFang SC", sans-serif;
+      --width: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.75 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(var(--width), calc(100% - 64px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid #d8ddd4d9; background: #f4f3ede8; backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .monogram { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font: 14px var(--serif); }
+    .brand-name { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+    .brand-name small { display: block; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .navlinks { display: flex; align-items: center; gap: 27px; }
+    .navlinks a { color: #5b6b61; font-size: 11px; text-decoration: none; }
+    .navlinks a:hover { color: var(--green); }
+    .navlinks .nav-contact { padding: 8px 14px; border: 1px solid #aab9ac; border-radius: 2px; color: var(--green); }
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">            
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:150 }}
+    .hero { position: relative; overflow: hidden; padding: 76px 0 69px; background: radial-gradient(ellipse at 79% 25%, #dfe8d8 0, #dfe8d800 34%), linear-gradient(133deg, #f8f7f2, #f0f1e9); }
+    .hero::before { position: absolute; top: -300px; right: -140px; width: 700px; height: 700px; border: 1px solid #315d491c; border-radius: 50%; content: ""; }
+    .hero::after { position: absolute; top: -220px; right: -60px; width: 540px; height: 540px; border: 1px solid #315d4912; border-radius: 50%; content: ""; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 74px; }
+    .eyebrow, .kicker { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h1 { max-width: 760px; margin: 17px 0 16px; font-size: clamp(47px, 6vw, 77px); font-weight: 570; letter-spacing: -.067em; line-height: 1.05; }
+    .hero h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .hero-name { margin: 21px 0 0; color: var(--green); font: 17px var(--serif); letter-spacing: .1em; }
+      .hero-summary { max-width: 665px; margin: 15px 0 0; color: #526057; font-size: 14px; line-height: 1.95; }
+    .hero-roles { margin: 18px 0 0; color: var(--muted); font-size: 11px; }
+    .hero-roles strong { color: var(--ink); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 0 16px; border: 1px solid var(--green); border-radius: 2px; background: var(--green); color: #fffdf7; font-size: 11px; font-weight: 700; text-decoration: none; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: var(--deep); }
+    .button.light { background: transparent; color: var(--green); }
+    .button.light:hover { background: var(--sage); }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 24px; }
+    .hero-tags span { padding: 4px 9px; border: 1px solid #d5ddd3; border-radius: 999px; color: #596b5f; font-size: 9px; letter-spacing: .02em; }
+    .portrait-wrap { position: relative; width: min(100%, 318px); justify-self: center; padding: 11px; border: 1px solid #315d4938; background: #fbfaf6c9; transform: rotate(1.2deg); }
+    .portrait-wrap::after { position: absolute; z-index: -1; inset: 17px -17px -17px 17px; border: 1px solid #c99e5a80; content: ""; }
+    .portrait-wrap img { display: block; width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 28%; filter: saturate(.82); }
+    .portrait-caption { display: flex; justify-content: space-between; padding: 8px 2px 0; color: var(--muted); font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+    .portrait-caption span:last-child { color: var(--green); }
+
+    .credentials { background: var(--white); border-block: 1px solid var(--line); }
+    .credential-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .credential-item { min-height: 83px; display: flex; flex-direction: column; justify-content: center; padding: 14px 24px; border-right: 1px solid var(--line); }
+    .credential-item:first-child { padding-left: 0; }
+    .credential-item:last-child { border: 0; }
+    .credential-item span { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+    .credential-item strong { margin-top: 2px; font-size: 12px; font-weight: 650; }
+
+    section.section { padding: 78px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 31px; }
+    .section-head h2 { margin: 5px 0 0; font-size: clamp(30px, 4vw, 43px); font-weight: 570; letter-spacing: -.055em; line-height: 1.2; }
+    .section-head > p { max-width: 440px; margin: 0; color: var(--muted); font-size: 11px; }
+    .research-intro { display: grid; grid-template-columns: .78fr 1.22fr; gap: 70px; }
+    .research-copy { color: #536158; font-size: 12px; }
+    .research-copy p { margin: 0 0 13px; }
+    .research-callout { margin-top: 22px; padding: 14px 17px; border-left: 2px solid var(--gold); background: var(--paper-2); color: #4f5e54; font: 14px/1.7 var(--serif); }
+    .agenda { display: grid; gap: 9px; }
+    .agenda-item { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 13px 15px; border: 1px solid var(--line); background: #fbfaf6b8; }
+    .agenda-no { color: var(--gold); font: 16px var(--serif); }
+    .agenda h3 { margin: 0; font-size: 12px; font-weight: 700; }
+    .agenda p { margin: 3px 0 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+
+    .work-section { background: var(--paper-2); }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .work-card { min-height: 191px; display: flex; flex-direction: column; padding: 21px; border: 1px solid #d1d9ce; background: var(--white); }
+    .work-card.featured { grid-column: 1 / -1; min-height: 218px; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 32px; padding: 27px 29px; border-color: var(--deep); background: var(--deep); color: #f8f7f0; }
+    .work-label { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .featured .work-label { color: #c8d7c9; }
+    .work-card h3 { margin: 8px 0 6px; font-size: 16px; font-weight: 650; line-height: 1.45; }
+    .work-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.85; }
+    .featured p { color: #d6e0d7; }
+    .work-meta { display: flex; flex-wrap: wrap; gap: 6px 11px; margin-top: auto; padding-top: 13px; color: #718078; font-size: 9px; }
+    .featured .work-meta { color: #cfdbd0; }
+    .work-meta span + span::before { margin-right: 10px; color: var(--gold); content: "/"; }
+    .featured-panel { padding: 17px; border: 1px solid #ffffff35; background: #ffffff0d; }
+    .featured-panel small { color: #c7d5c8; font-size: 8px; letter-spacing: .15em; text-transform: uppercase; }
+    .featured-panel strong { display: block; margin-top: 5px; font: 20px/1.45 var(--serif); }
+    .featured-panel a { display: inline-block; margin-top: 11px; color: #e7c88e; font-size: 10px; text-decoration: none; }
+    .featured-panel a:hover { text-decoration: underline; }
+    .student-awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 12px; }
+    .student-award { padding: 12px 14px; border: 1px solid #d1d9ce; background: #f8f7f1; }
+    .student-award strong { display: block; color: var(--deep); font-size: 10px; line-height: 1.55; }
+    .student-award span { color: var(--muted); font-size: 9px; }
+    .award-caption { margin: 8px 0 0; color: #738078; font-size: 9px; }
+
+    .community { background: #e4e9df; }
+    .community-intro { display: grid; grid-template-columns: .8fr 1.2fr; gap: 58px; align-items: start; }
+    .founder-card { padding: 23px; border: 1px solid #c8d2c6; background: #f8f8f2; }
+    .founder-card .club-mark { color: var(--green); font: 25px var(--serif); letter-spacing: .04em; }
+    .founder-card h3 { margin: 13px 0 4px; font-size: 14px; }
+    .founder-card p { margin: 0; color: var(--muted); font-size: 10px; }
+    .founder-card a { display: inline-block; margin-top: 16px; color: var(--green); font-size: 10px; font-weight: 700; text-decoration: none; }
+    .community-copy { color: #526057; font-size: 12px; }
+    .community-copy p { margin: 0 0 12px; }
+    .community-copy strong { color: var(--ink); }
+    .community-projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 23px; }
+    .club-project { min-height: 128px; padding: 15px; border: 1px solid #c9d3c8; background: #f7f7f0; text-decoration: none; transition: transform .18s, border-color .18s; }
+    .club-project:hover { transform: translateY(-2px); border-color: var(--green); }
+    .club-project span { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .club-project h3 { margin: 5px 0; font-size: 12px; }
+    .club-project p { margin: 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .community-footnote { margin: 11px 0 0; color: #6d796f; font-size: 9px; }
+
+    .outputs-section { background: #f7f6f0; }
+    .outputs-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 55px; }
+    .output-list { border-top: 1px solid var(--line); }
+    .output { display: grid; grid-template-columns: 88px 1fr; gap: 13px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .output-kind { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .output h3 { margin: 0; font-size: 11px; line-height: 1.7; }
+    .output p { margin: 3px 0 0; color: var(--muted); font-size: 9px; }
+    .honors { display: grid; align-content: start; gap: 10px; }
+    .honor { padding: 14px 16px; border: 1px solid var(--line); background: var(--white); }
+    .honor span { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .honor strong { display: block; margin-top: 4px; font-size: 11px; line-height: 1.55; }
+    .honor p { margin: 3px 0 0; color: var(--muted); font-size: 9px; }
+
+    .pathway { display: grid; grid-template-columns: .76fr 1.24fr; gap: 66px; }
+    .pathway-aside { color: var(--muted); font-size: 11px; }
+    .pathway-aside p { margin: 0 0 12px; }
+    .timeline { border-top: 1px solid var(--line); }
+    .timeline-row { display: grid; grid-template-columns: 125px 1fr; gap: 17px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .timeline-date { color: var(--green); font: 12px var(--serif); }
+    .timeline-row h3 { margin: 0; font-size: 12px; }
+    .timeline-org { margin: 2px 0 5px; color: var(--muted); font-size: 9px; }
+    .timeline-row p { margin: 0; color: #58645c; font-size: 10px; }
+    .industry-note { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); background: #fbfaf6; color: var(--muted); font-size: 9px; }
+    .industry-note strong { color: var(--ink); }
+
+    .contact { padding: 60px 0; background: var(--deep); color: var(--paper); }
+    .contact-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact .kicker { color: #c5d4c7; }
+    .contact h2 { margin: 6px 0; font-size: clamp(29px, 4vw, 39px); font-weight: 560; letter-spacing: -.05em; }
+    .contact p { max-width: 520px; margin: 0; color: #d1dcd2; font-size: 10px; }
+    .contact .button { border-color: #d7ba83; background: #d7ba83; color: var(--deep); }
+    .contact .button.light { border-color: #8ca493; background: transparent; color: var(--paper); }
+    .contact .button.light:hover { background: #ffffff12; }
+    footer { padding: 15px 0; background: #193428; color: #a1aaa0; font-size: 9px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 15px; }
+    @media (max-width: 850px) {
+      .wrap { width: calc(100% - 44px); }
+      .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 38px; }
+      .research-intro, .community-intro { gap: 33px; }
+      .pathway { gap: 34px; }
+      .outputs-grid { gap: 30px; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 68px; }
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 64px; gap: 12px; }
+      .navlinks { max-width: 58vw; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+      .navlinks::-webkit-scrollbar { display: none; }
+      .navlinks a { flex: 0 0 auto; font-size: 9px; }
+      .navlinks a:nth-child(2), .navlinks a:nth-child(4) { display: none; }
+      .navlinks .nav-contact { padding: 5px 9px; }
+      .hero { padding: 47px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero h1 { margin-top: 13px; font-size: clamp(39px, 10vw, 52px); }
+      .hero-name { margin-top: 16px; }
+      .hero-summary { font-size: 12px; }
+      .portrait-wrap { width: min(74%, 260px); justify-self: start; margin-left: 8px; }
+      .credential-row { grid-template-columns: 1fr; padding: 5px 0; }
+      .credential-item, .credential-item:first-child { min-height: 57px; padding: 8px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .credential-item:last-child { border: 0; }
+      section.section { padding: 57px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 23px; }
+      .section-head h2 { font-size: 32px; }
+      .research-intro, .community-intro, .pathway, .outputs-grid { grid-template-columns: 1fr; gap: 23px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card.featured { grid-column: auto; grid-template-columns: 1fr; gap: 17px; padding: 21px; }
+      .work-card { min-height: 0; padding: 18px; }
+      .student-awards, .community-projects { grid-template-columns: 1fr; }
+      .student-award { padding: 11px 13px; }
+      .club-project { min-height: 0; }
+      .output { grid-template-columns: 70px 1fr; gap: 9px; }
+      .timeline-row { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+      .contact-row { align-items: start; flex-direction: column; }
+      .contact { padding: 48px 0; }
+      .contact-actions { width: 100%; }
+      .contact-actions .button { flex: 1; }
+      .footer-row { flex-direction: column; gap: 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+    /* Editorial art direction, inspired by the supplied motion reference. */
+    :root {
+      --paper: #f8f8f6;
+      --paper-2: #f0f0ed;
+      --white: #ffffff;
+      --ink: #101110;
+      --muted: #70736f;
+      --line: #d9dbd6;
+      --green: #202320;
+      --deep: #101110;
+      --sage: #e7e8e3;
+      --gold: #c8f169;
+      --width: 1280px;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+    .topbar { background: #f8f8f6ed; border-color: #10111017; }
+    .nav { min-height: 70px; }
+    .monogram { border: 0; border-radius: 0; background: var(--ink); color: white; font-family: var(--sans); font-size: 11px; font-weight: 800; }
+    .brand-name { font-size: 12px; letter-spacing: -.02em; }
+    .brand-name small { font-size: 8px; letter-spacing: .12em; }
+    .navlinks a { color: #363936; font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: .03em; }
+    .navlinks .nav-contact { border-color: var(--ink); color: var(--ink); }
+    .navlinks .nav-contact:hover { background: var(--ink); color: white; }
+
+    .hero { min-height: 760px; padding: 18px 0 37px; background: var(--paper); }
+    .hero::before, .hero::after { content: none; }
+    .hero .wrap { width: min(1440px, calc(100% - 72px)); }
+    .hero-grid { display: block; }
+    .hero-topline { display: flex; min-height: 34px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .hero-topline span, .hero-topline a { color: #4a4d49; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-decoration: none; text-transform: uppercase; }
+    .hero-topline .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #b9e85b; vertical-align: 1px; }
+    .hero .hero-wordmark { position: relative; z-index: 1; max-width: none; margin: 31px 0 0; font-family: Arial, Helvetica, sans-serif; font-size: clamp(110px, 17.3vw, 236px); font-weight: 900; letter-spacing: -.105em; line-height: .76; white-space: nowrap; }
+    .hero-wordmark span { color: #aeb2ac; }
+    .hero-canvas { position: relative; min-height: 485px; margin-top: 15px; overflow: hidden; border-top: 1px solid var(--line); }
+    .hero-side-index { position: absolute; z-index: 3; top: 25px; left: 0; width: 20%; color: #666a65; font-size: 9px; font-weight: 700; letter-spacing: .12em; line-height: 1.9; text-transform: uppercase; }
+    .hero-side-index strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 10px; }
+    .hero-intro { position: absolute; z-index: 4; bottom: 20px; left: 0; width: 23%; }
+    .hero-intro .hero-name { margin: 0; color: var(--ink); font: 12px var(--sans); font-weight: 800; letter-spacing: .12em; }
+    .hero-intro .hero-name span { padding: 0 6px; color: #9da19a; }
+    .hero-intro .hero-summary { margin: 11px 0 0; color: #4e524d; font-size: 12px; line-height: 1.8; }
+    .hero-intro .hero-roles { margin: 11px 0 0; color: var(--muted); font-size: 9px; line-height: 1.7; }
+    .hero-intro .hero-roles strong { color: var(--ink); }
+    .hero-intro .hero-actions { gap: 7px; margin-top: 14px; }
+    .button { min-height: 38px; padding-inline: 13px; border-color: var(--ink); border-radius: 0; background: var(--ink); font-size: 9px; }
+    .button:hover { background: #363936; }
+    .button.light { border-color: var(--ink); background: transparent; color: var(--ink); }
+    .button.light:hover { background: var(--gold); }
+    .hero-tags { display: none; }
+    .hero-art { position: absolute; transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+    .portrait-wrap { z-index: 2; top: 28px; left: 26%; width: 26%; max-width: 310px; padding: 8px; border: 0; background: white; box-shadow: 0 18px 55px #1011101c; transform: rotate(-3deg); }
+    .portrait-wrap::after { inset: 13px -13px -13px 13px; border-color: #101110; }
+    .portrait-wrap img { aspect-ratio: 4 / 4.55; filter: saturate(.94); }
+    .portrait-caption { padding: 8px 2px 1px; color: #555954; font-size: 7px; letter-spacing: .1em; }
+    .portrait-caption span:last-child { color: var(--ink); }
+    .portrait-wrap:hover { z-index: 5; box-shadow: 0 25px 65px #10111030; }
+    .spatial-card { z-index: 1; top: 42px; right: 2.5%; width: 43%; height: 280px; padding: 14px 17px; background: #eceee9; box-shadow: 0 15px 40px #10111013; transform: rotate(2deg); }
+    .spatial-card-head { display: flex; justify-content: space-between; color: #353834; font-size: 8px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+    .spatial-card-head span:last-child { color: #858a82; }
+    .spatial-card svg { display: block; width: 100%; height: calc(100% - 22px); margin-top: 8px; }
+    .spatial-card .gridline { stroke: #c8ccc4; stroke-width: 1; }
+    .spatial-card .route { fill: none; stroke: #111; stroke-dasharray: 4 5; stroke-width: 1.5; }
+    .spatial-card .node { fill: #c8f169; stroke: #111; stroke-width: 1.5; }
+    .spatial-card .node-dark { fill: #111; }
+    .spatial-card text { fill: #454943; font: 9px Arial, sans-serif; }
+    .memory-card { z-index: 3; right: 10%; bottom: 16px; width: 39%; min-height: 104px; display: grid; grid-template-columns: .76fr 1.24fr; align-items: center; gap: 13px; padding: 13px 16px; background: var(--ink); color: white; box-shadow: 0 15px 42px #10111027; transform: rotate(-1.5deg); }
+    .memory-card small { display: block; color: #c8f169; font-size: 7px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .memory-card strong { display: block; margin-top: 5px; font: 17px/1.05 var(--serif); }
+    .memory-steps { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .memory-step { flex: 1; padding: 8px 5px; border: 1px solid #ffffff42; color: #e5e8e2; font-size: 7px; line-height: 1.4; text-align: center; text-transform: uppercase; }
+    .memory-step.active { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .memory-arrow { color: #c8f169; font-size: 10px; }
+
+    .credentials { background: var(--paper); border-block: 1px solid var(--line); }
+    .credential-row { grid-template-columns: repeat(3, 1fr); }
+    .credential-item { min-height: 73px; border-color: var(--line); }
+    .credential-item span { font-size: 8px; letter-spacing: .13em; }
+    .credential-item strong { font-size: 10px; }
+    section.section { padding: 92px 0; }
+    main { counter-reset: section-no; }
+    main > section.section { counter-increment: section-no; }
+    .section-head { align-items: end; margin-bottom: 37px; padding-bottom: 15px; border-bottom: 1px solid var(--ink); }
+    .section-head .kicker { font-size: 8px; letter-spacing: .16em; }
+    .section-head .kicker::before { content: "0" counter(section-no) " / "; color: #92968f; }
+    .section-head h2 { max-width: 720px; font-size: clamp(34px, 4.5vw, 59px); font-weight: 680; letter-spacing: -.07em; line-height: .98; }
+    .section-head > p { max-width: 345px; color: #6c706a; font-size: 10px; line-height: 1.8; }
+    .research-intro { grid-template-columns: .78fr 1.22fr; gap: 95px; }
+    .research-copy { color: #4d514d; font-size: 12px; line-height: 1.9; }
+    .research-callout { border-color: var(--ink); background: var(--paper-2); color: var(--ink); font: 16px/1.55 var(--serif); }
+    .agenda { gap: 0; border-top: 1px solid var(--line); }
+    .agenda-item { grid-template-columns: 48px 1fr; padding: 18px 6px; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+    .agenda-no { color: #8b8f88; font: 12px var(--sans); }
+    .agenda h3 { font-size: 13px; }
+    .agenda p { font-size: 10px; }
+
+    .work-section { background: #f0f0ed; }
+    .work-grid { gap: 12px; }
+    .work-card { position: relative; min-height: 205px; padding: 22px; border-color: #d5d7d1; background: var(--paper); transition: transform .35s, box-shadow .35s, border-color .35s; }
+    .work-card:hover { transform: translateY(-5px); border-color: #111; box-shadow: 0 16px 35px #10111012; }
+    .work-card.featured { min-height: 270px; padding: 34px; border-color: #111; background: #111; }
+    .featured .work-label { color: #c8f169; }
+    .work-card h3 { font-size: 18px; letter-spacing: -.03em; }
+    .work-card p { max-width: 600px; font-size: 11px; }
+    .work-meta { font-size: 8px; }
+    .featured-panel { border-color: #ffffff30; background: #ffffff08; }
+    .featured-panel strong { font-size: 24px; }
+    .featured-panel a { color: #c8f169; }
+    .student-awards { gap: 0; border-top: 1px solid #cfd1cb; }
+    .student-award { padding: 16px; border: 0; border-right: 1px solid #cfd1cb; background: transparent; }
+    .student-award:first-child { padding-left: 0; }
+    .student-award:last-child { border-right: 0; }
+    .student-award strong { font-size: 10px; }
+
+    .community { background: #f8f8f6; }
+    .founder-card { padding: 26px; border-color: var(--ink); background: var(--ink); color: white; }
+    .founder-card .club-mark { color: var(--gold); font-family: Arial, sans-serif; font-size: 32px; font-weight: 900; letter-spacing: -.08em; }
+    .founder-card h3 { font-size: 15px; }
+    .founder-card p { color: #c2c5bf; }
+    .founder-card a { color: var(--gold); }
+    .community-copy { font-size: 12px; }
+    .community-projects { gap: 0; border-top: 1px solid var(--line); }
+    .club-project { min-height: 138px; padding: 17px; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; }
+    .club-project:first-child { padding-left: 0; }
+    .club-project:last-child { border-right: 0; }
+    .club-project span { color: #737770; }
+    .club-project h3 { font-size: 14px; }
+    .club-project p { font-size: 9px; }
+
+    .outputs-section { background: #f0f0ed; }
+    .outputs-grid { gap: 70px; }
+    .output-list { border-color: #bfc2bb; }
+    .output { grid-template-columns: 100px 1fr; border-color: #cfd1ca; }
+    .output-kind { color: #6d716b; font-size: 8px; }
+    .output h3 { font-size: 11px; }
+    .honor { border-color: #d5d7d1; background: var(--paper); }
+    .honor span { color: #737770; }
+    .honor strong { font-size: 11px; }
+    .pathway { gap: 90px; }
+    .timeline { border-color: var(--ink); }
+    .timeline-row { border-color: var(--line); }
+    .timeline-date { color: #666b64; font-size: 11px; }
+    .timeline-row h3 { font-size: 13px; }
+    .timeline-org, .timeline-row p { font-size: 9px; }
+    .industry-note { border-color: var(--line); background: #f0f0ed; }
+    .contact { padding: 75px 0; background: #111; }
+    .contact .kicker { color: var(--gold); }
+    .contact h2 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -.07em; }
+    .contact p { color: #bfc3bc; font-size: 11px; }
+    .contact .button { border-color: var(--gold); background: var(--gold); color: #111; }
+    .contact .button.light { border-color: #f0f0ed; color: white; }
+    .contact .button.light:hover { background: #ffffff20; }
+    footer { background: #090a09; color: #999d96; }
+
+    .motion-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+    .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .motion-ready .hero-wordmark { animation: wordmark-in .9s cubic-bezier(.2,.7,.2,1) both; }
+    .motion-ready .hero-art { animation: art-in .85s cubic-bezier(.2,.7,.2,1) both; }
+    .motion-ready .spatial-card { animation-delay: .13s; }
+    .motion-ready .memory-card { animation-delay: .25s; }
+    @keyframes wordmark-in { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(22px); } to { opacity: 1; clip-path: inset(0); transform: translateY(0); } }
+    @keyframes art-in { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; }
+      .hero .wrap { width: calc(100% - 44px); }
+      .hero .hero-wordmark { font-size: clamp(100px, 17vw, 155px); }
+      .hero-canvas { min-height: 455px; }
+      .hero-intro { width: 27%; }
+      .portrait-wrap { left: 33%; width: 25%; }
+      .spatial-card { right: 0; width: 45%; height: 240px; }
+      .memory-card { right: 5%; width: 45%; }
+      .research-intro, .community-intro { gap: 45px; }
+      .pathway { gap: 42px; }
+    }
+    @media (max-width: 640px) {
+      .nav { min-height: 60px; }
+      .navlinks { gap: 12px; }
+      .navlinks a:nth-child(3) { display: none; }
+      .brand-name small { font-size: 7px; letter-spacing: .04em; white-space: nowrap; }
+      .hero { padding: 12px 0 22px; }
+      .hero .wrap { width: calc(100% - 32px); }
+      .hero-topline { min-height: 31px; }
+      .hero-topline span, .hero-topline a { font-size: 7px; letter-spacing: .07em; }
+      .hero .hero-wordmark { margin-top: 30px; font-size: clamp(75px, 18.6vw, 116px); letter-spacing: -.11em; }
+      .hero-canvas { min-height: 700px; margin-top: 12px; overflow: visible; }
+      .hero-side-index { display: none; }
+      .portrait-wrap { top: 49px; left: 6%; width: 48%; max-width: 220px; }
+      .spatial-card { top: 30px; right: 0; width: 57%; height: 205px; padding: 10px; }
+      .spatial-card-head { font-size: 6px; }
+      .memory-card { right: 2%; bottom: 236px; width: 77%; min-height: 91px; grid-template-columns: .7fr 1.3fr; padding: 10px; }
+      .memory-card strong { font-size: 15px; }
+      .memory-step { font-size: 6px; }
+      .hero-intro { bottom: 0; width: 100%; }
+      .hero-intro .hero-summary { max-width: 540px; font-size: 11px; }
+      .hero-intro .hero-roles { font-size: 8px; }
+      .credentials .wrap { width: calc(100% - 36px); }
+      .credential-row { grid-template-columns: 1fr; }
+      .credential-item, .credential-item:first-child { min-height: 53px; padding: 7px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .credential-item:last-child { border-bottom: 0; }
+      section.section { padding: 64px 0; }
+      .section-head { gap: 15px; margin-bottom: 25px; }
+      .section-head h2 { font-size: 36px; }
+      .section-head > p { font-size: 10px; }
+      .research-intro, .community-intro, .pathway, .outputs-grid { grid-template-columns: 1fr; gap: 25px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card.featured { grid-column: auto; grid-template-columns: 1fr; gap: 20px; min-height: 0; padding: 23px; }
+      .work-card { min-height: 0; }
+      .student-awards { grid-template-columns: 1fr; }
+      .student-award, .student-award:first-child { padding: 13px 0; border-right: 0; border-bottom: 1px solid #cfd1cb; }
+      .community-projects { grid-template-columns: 1fr; }
+      .club-project, .club-project:first-child { min-height: 0; padding: 14px 0; border-right: 0; }
+      .output { grid-template-columns: 68px 1fr; gap: 9px; }
+      .timeline-row { grid-template-columns: 1fr; gap: 3px; }
+      .contact { padding: 58px 0; }
+      .contact-row { gap: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-ready .reveal, .motion-ready .hero-wordmark, .motion-ready .hero-art { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+    }
+
+    /* Color-led research editorial: ink, cobalt, jade, and layered photography. */
+    :root {
+      --paper: #fafbf9;
+      --paper-2: #eef3f2;
+      --white: #ffffff;
+      --ink: #0b1b2a;
+      --muted: #697982;
+      --line: #d7e1e2;
+      --green: #087d68;
+      --deep: #081d2c;
+      --sage: #d9eee8;
+      --gold: #b7ed63;
+      --blue: #315eea;
+    }
+    body { background: var(--paper); color: var(--ink); }
+    .topbar { background: #fafbf9ed; border-color: #0b1b2a18; }
+    .monogram { background: var(--blue); }
+    .navlinks .nav-contact { border-color: var(--blue); color: var(--blue); }
+    .navlinks .nav-contact:hover { background: var(--blue); }
+    .hero { min-height: 780px; background: radial-gradient(ellipse at 77% 34%, #d5f0e8 0, #d5f0e800 36%), radial-gradient(ellipse at 16% 78%, #dce6ff 0, #dce6ff00 28%), var(--paper); }
+    .hero::before, .hero::after { content: ""; border-color: #315eea22; }
+    .hero::after { border-color: #087d681c; }
+    .hero-topline { border-color: #bfd1d7; }
+    .hero-topline span, .hero-topline a { color: #3f5662; }
+    .hero-topline .live-dot { background: var(--green); box-shadow: 0 0 0 4px #087d6819; }
+    .hero .hero-wordmark { z-index: 5; margin-bottom: -18px; color: var(--ink); }
+    .hero-wordmark span { color: var(--blue); }
+    .hero-canvas { z-index: 2; min-height: 520px; margin-top: 0; overflow: visible; border-top: 0; }
+    .hero-side-index { color: #557078; }
+    .hero-side-index strong { color: var(--green); }
+    .hero-intro .hero-name { color: var(--blue); }
+    .hero-intro .hero-summary { color: #405763; }
+    .hero-intro .hero-roles strong { color: var(--ink); }
+    .button { border-color: var(--blue); background: var(--blue); }
+    .button:hover { background: #2146bd; }
+    .button.light { border-color: var(--blue); color: var(--blue); }
+    .button.light:hover { background: #e4eaff; }
+    .hero-art { transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--tilt, 0deg)); }
+    .portrait-wrap { z-index: 4; top: 18px; left: 21%; width: 20%; max-width: 270px; padding: 8px; border: 0; background: white; box-shadow: 0 20px 55px #0b1b2a24; --tilt: -3deg; }
+    .portrait-wrap::after { inset: 13px -13px -13px 13px; border-color: var(--blue); }
+    .portrait-wrap img { aspect-ratio: 4 / 4.55; object-position: center 17%; filter: saturate(1.18) contrast(1.02); }
+    .portrait-caption { color: #516671; }
+    .portrait-caption span:last-child { color: var(--green); }
+    .photo-card { position: absolute; overflow: hidden; margin: 0; background: var(--deep); box-shadow: 0 20px 55px #0b1b2a24; }
+    .photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.17) contrast(1.03); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s; }
+    .photo-card:hover img { transform: scale(1.055); filter: saturate(1.32) contrast(1.04); }
+    .photo-caption { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; gap: 4px; padding: 30px 15px 13px; background: linear-gradient(transparent, #061725d9); color: white; }
+    .photo-caption span { color: #c3e9e4; font-size: 7px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .photo-caption strong { font: 16px/1.1 var(--serif); }
+    .spatial-card { z-index: 2; top: -52px; right: auto; left: 44%; width: 28%; height: 265px; padding: 0; background: #e5f0ed; --tilt: 1.5deg; }
+    .spatial-card img { object-position: center; }
+    .spatial-card .photo-caption { min-height: 82px; }
+    .urban-card { z-index: 1; top: -8px; right: 0; width: 22%; height: 233px; --tilt: 2deg; }
+    .robot-card { z-index: 3; right: 3%; bottom: 35px; width: 19%; height: 164px; --tilt: -1.5deg; }
+    .robot-card img { object-position: center 38%; }
+    .memory-card { z-index: 4; right: 16%; bottom: 15px; width: 35%; background: linear-gradient(110deg, #071c2a, #0d3451); box-shadow: 0 18px 46px #081d2c38; --tilt: -1.5deg; }
+    .memory-card small, .memory-arrow { color: var(--gold); }
+    .memory-step.active { border-color: #a5e955; background: #a5e955; color: #092131; }
+    .credentials { background: #f3f8f7; border-color: #d5e4e3; }
+    .credential-item span { color: #617780; }
+    .credential-item strong { color: var(--deep); }
+    .section-head { border-color: #183b50; }
+    .section-head .kicker, .agenda-no { color: var(--blue); }
+    .section-head > p { color: #61737c; }
+    .research-callout { border-color: var(--green); background: #eaf4f1; }
+    .agenda-item { border-color: #d7e1e2; }
+    .agenda-no { font-weight: 700; }
+    .agenda-item:nth-child(2) .agenda-no { color: var(--green); }
+    .work-section, .outputs-section { background: #edf2f4; }
+    .work-card { border-color: #d3dfe2; background: #fbfdfd; }
+    .work-card:hover { border-color: var(--blue); box-shadow: 0 18px 40px #123b5a18; }
+    .work-card.featured { border-color: #123f5b; background: linear-gradient(115deg, #071d2b, #123f5b 70%, #0b5362); }
+    .featured .work-label { color: #a8ee68; }
+    .featured p { color: #dae7eb; }
+    .featured-panel { position: relative; min-height: 190px; display: flex; align-items: end; overflow: hidden; padding: 0; border-color: #ffffff4a; background: #071b2b; }
+    .featured-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; filter: saturate(1.35); transition: transform .65s; }
+    .featured-panel:hover > img { transform: scale(1.04); }
+    .featured-panel-copy { position: relative; z-index: 1; width: 100%; padding: 19px; background: linear-gradient(transparent, #061522ed 30%); }
+    .featured-panel small { color: #c2f08a; }
+    .featured-panel a { color: #b7ed63; }
+    .student-award strong { color: #0d3953; }
+    .student-award span { color: #647981; }
+    .community { background: #e8f3ef; }
+    .founder-card { border-color: #0a5c58; background: linear-gradient(135deg, #07243a, #075c5b); }
+    .founder-card .club-mark { color: #b7ed63; }
+    .founder-card p { color: #d2e8e3; }
+    .founder-card a { color: #c5ee83; }
+    .club-project { border-color: #c4d9d5; }
+    .club-project span { color: var(--green); }
+    .club-project:hover { border-color: var(--green); background: #f5fffb; }
+    .output-kind, .timeline-date { color: var(--blue); }
+    .honor { border-color: #d3e0e1; }
+    .industry-note { border-color: #d3e0e1; background: #eff4f4; }
+    .contact { background: radial-gradient(ellipse at 83% 18%, #126a77 0, #126a7700 35%), linear-gradient(115deg, #071b2b, #0b3150); }
+    .contact .kicker { color: #a8ee68; }
+    .contact .button { border-color: #b7ed63; background: #b7ed63; color: #092131; }
+    .contact .button.light { border-color: #9dc4d0; }
+    footer { background: #061522; }
+    .hero-topline a:hover, .featured-panel a:hover, .founder-card a:hover { color: var(--blue); }
+    @media (max-width: 850px) {
+      .hero-canvas { min-height: 500px; }
+      .portrait-wrap { left: 18%; width: 23%; }
+      .spatial-card { left: 42%; width: 30%; height: 235px; }
+      .urban-card { width: 24%; height: 210px; }
+      .robot-card { width: 20%; }
+      .memory-card { right: 13%; width: 39%; }
+    }
+    @media (max-width: 640px) {
+      .hero { min-height: 0; padding: 12px 0 30px; }
+      .hero .hero-wordmark { z-index: 5; margin-bottom: -10px; font-size: clamp(75px, 18.6vw, 116px); }
+      .hero-canvas { min-height: 690px; }
+      .hero-side-index { display: none; }
+      .portrait-wrap { top: 8px; left: 2%; width: 44%; max-width: 205px; }
+      .spatial-card { top: 16px; left: auto; right: 0; width: 56%; height: 200px; }
+      .urban-card { top: 240px; right: 3%; width: 61%; height: 173px; }
+      .robot-card { right: 3%; bottom: 203px; width: 38%; height: 136px; }
+      .memory-card { right: 2%; bottom: 236px; width: 82%; min-height: 85px; }
+      .hero-intro { bottom: 0; width: 100%; }
+      .hero-intro .hero-summary { max-width: 540px; font-size: 11px; }
+      .hero-intro .hero-roles { font-size: 8px; }
+      .photo-caption { padding: 26px 10px 9px; }
+      .photo-caption span { font-size: 6px; }
+      .photo-caption strong { font-size: 13px; }
+      .spatial-card .photo-caption { min-height: 70px; }
+      .featured-panel { min-height: 170px; }
+      .contact { background: linear-gradient(135deg, #071b2b, #0b3150); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Primary navigation">
+      <a class="brand" href="#top"><span class="monogram">HL</span><span class="brand-name">Huan Liu<small>Researcher · CQ</small></span></a>
+      <div class="navlinks"><a href="#research">Research</a><a href="#work">Projects</a><a href="#community">Community</a><a href="#outputs">Publications</a><a href="#pathway">Profile</a><a class="nav-contact" href="#contact">Contact</a></div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div class="hero-topline"><span><i class="live-dot"></i>Spatially Embodied Intelligence · Embodied Robotics</span><a href="#work">Selected work&nbsp; ↘</a></div>
+        <h1 class="hero-wordmark" aria-label="Huan Liu">HUAN <span>LIU</span></h1>
+        <div class="hero-canvas">
+          <div class="hero-side-index"><strong>Research interests</strong>Spatially embodied intelligence<br>Embodied robotics<br>VLA · WAM</div>
+          <figure class="portrait-wrap hero-art" data-depth="-0.7"><img src="website-preview-assets/huan-liu-portrait-color.jpg" alt="Portrait of Huan Liu in a navy blouse"><figcaption class="portrait-caption"><span>Research · Robotics</span><span>Chongqing, China</span></figcaption></figure>
+          <figure class="spatial-card photo-card hero-art" data-depth="0.55"><img src="website-preview-assets/robotics-lab.jpg" alt="Editorial photograph of a researcher working with robotics equipment in a laboratory" loading="eager"><figcaption class="photo-caption"><span>Editorial image · Embodied robotics</span><strong>Perception into action</strong></figcaption></figure>
+          <figure class="urban-card photo-card hero-art" data-depth="0.4"><img src="website-preview-assets/urban-night.jpg" alt="Blue and violet city skyline at dusk" loading="eager"><figcaption class="photo-caption"><span>02 / Spatial Intelligence</span><strong>Reasoning in place</strong></figcaption></figure>
+          <figure class="robot-card photo-card hero-art" data-depth="0.95"><img src="website-preview-assets/robot-vla.jpg" alt="Close-up of a white social robot" loading="eager"><figcaption class="photo-caption"><span>Editorial image · Robotics</span><strong>VLA · WAM</strong></figcaption></figure>
+          <div class="memory-card hero-art" data-depth="0.85"><div><small>VLA · WAM · embodied reasoning</small><strong>From memory<br>to action.</strong></div><div class="memory-steps"><span class="memory-step">Remember<br>scene</span><span class="memory-arrow">→</span><span class="memory-step active">Ground<br>goal</span><span class="memory-arrow">→</span><span class="memory-step">Act in<br>space</span></div></div>
+          <div class="hero-intro"><p class="hero-name">HUAN LIU <span aria-hidden="true">/</span> 刘欢</p><p class="hero-summary">I am an Assistant Researcher at Chongqing University, studying spatially embodied intelligence and embodied intelligent robotics. My ESM-VLA research explores how robots remember their surroundings, ground language in geometry, and translate prior observations into hierarchical manipulation.</p><p class="hero-roles"><strong>Ph.D., Management Science and Engineering · Tongji University</strong><br>Visiting Scholar · The Hong Kong Polytechnic University</p><div class="hero-actions"><a class="button" href="#research">Explore my research&nbsp; ↘</a><a class="button light" href="mailto:liuhuan2021@cqu.edu.cn">Get in touch</a></div></div>
         </div>
-    </a>
-    <p class="post-meta">Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}</p>
-</div>
+      </div>
+    </section>
 
-<hr>
-{% endfor %}
+    <div class="credentials"><div class="credential-row wrap">
+      <div class="credential-item"><span>Current appointment</span><strong>Assistant Researcher · Chongqing University</strong></div>
+      <div class="credential-item"><span>Academic background</span><strong>Ph.D. · Tongji University</strong></div>
+      <div class="credential-item"><span>Visiting appointment</span><strong>Visiting Scholar · The Hong Kong Polytechnic University</strong></div>
+    </div></div>
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
-    {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+    <section class="section" id="research"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Research profile</div><h2>From spatial understanding to embodied action</h2></div><p>My work brings together artificial intelligence, the built environment, and robotics—with a focus on systems that can reason about where things are, what has changed, and what to do next.</p></div>
+      <div class="research-intro">
+        <div class="research-copy"><p>My research path began with visual understanding of construction scenes and the organization of building data. I am now extending that perspective toward spatially embodied intelligence: giving AI agents structured spatial memory and grounding their decisions in the geometry and history of an environment.</p><p>This direction meets embodied robotics through language-conditioned manipulation and long-horizon interaction. VLA and WAM are important research frameworks for this goal; my current work explores how explicit spatial representations can support more coherent robot behavior.</p><div class="research-callout">A guiding question: how can an embodied agent build a useful model of space—and use it to act with purpose?</div></div>
+        <div class="agenda">
+          <article class="agenda-item"><div class="agenda-no">01</div><div><h3>Spatially Embodied Intelligence</h3><p>Spatial memory, object relations, geometric grounding, and reasoning over changing environments.</p></div></article>
+          <article class="agenda-item"><div class="agenda-no">02</div><div><h3>Vision–Language–Action (VLA) & World Action Models (WAM)</h3><p>Connecting multimodal perception and language to action planning for situated agents and robots.</p></div></article>
+          <article class="agenda-item"><div class="agenda-no">03</div><div><h3>Embodied Robotics in Built Environments</h3><p>Hierarchical manipulation, human–robot interaction, and intelligent systems for complex indoor and construction settings.</p></div></article>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="section work-section" id="work"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Selected research & projects</div><h2>Building agents that can act in space</h2></div><p>Selected work spans spatial memory for robot manipulation, construction-scene understanding, and student-led embodied systems.</p></div>
+      <div class="work-grid">
+        <article class="work-card featured"><div><div class="work-label">Embodied Intelligent Robotics · VLA · Spatial Memory</div><h3>ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation</h3><p>An embodied-intelligence robotics study of how a vision–language–action agent can resolve object references from prior interactions and translate them into geometric goals for hierarchical manipulation. The research prototype uses ManiSkill / SAPIEN environments to explore memory-grounded robot task execution.</p><div class="work-meta"><span>Embodied robotics research</span><span>VLA · Simulation study</span><span>Manuscript in preparation</span></div></div><div class="featured-panel"><img src="website-preview-assets/robot-interaction.jpg" alt="Editorial photograph of a social robot" loading="lazy"><div class="featured-panel-copy"><small>Concept image · Embodied robotics · VLA</small><strong>Remember the scene.<br>Ground the goal.<br>Act in the world.</strong><a href="https://github.com/HannahHuanLIU/ESM-VLA" target="_blank" rel="noopener noreferrer">View ESM-VLA on GitHub&nbsp; ↗</a></div></div></article>
+        <article class="work-card"><div class="work-label">Computer Vision · Construction</div><h3>Visual Understanding of Construction Activity</h3><p>Image captioning for construction scenes, followed by research on worker activity and efficiency evaluation—connecting visual evidence with practical construction management tasks.</p><div class="work-meta"><span>Automation in Construction · 2020</span><span>Buildings · 2025</span></div></article>
+        <article class="work-card"><div class="work-label">Spatial Design · LLM Agents</div><h3>LLM-Based Agent for Commercial Dining-Space Design</h3><p>Research on applying large language models and agent workflows to professional design tasks in commercial dining environments.</p><div class="work-meta"><span>Research & industry collaboration</span></div></article>
+      </div>
+      <div class="student-awards">
+        <div class="student-award"><strong>Xuanwu Smart Helmet</strong><span>National student innovation competition · First Prize, 2025</span></div>
+        <div class="student-award"><strong>NewBee Indoor Fire-Evacuation Robot</strong><span>National student innovation competition · Second Prize, 2025</span></div>
+        <div class="student-award"><strong>Urban Flood Monitoring & Underwater Dredging Robot</strong><span>National student innovation competition · First Prize, 2024</span></div>
+      </div>
+      <p class="award-caption">Student innovation projects advised by Huan Liu; awards are from the National Smart City and Intelligent Construction Student Innovation and Entrepreneurship Competition.</p>
+    </div></section>
+
+    <section class="section community" id="community"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Research community & public engagement</div><h2>Growing an open AI community in Chongqing</h2></div><p>Alongside academic research, I help connect researchers, builders, and the wider public through shared learning and community-led technology projects.</p></div>
+      <div class="community-intro">
+        <article class="founder-card"><div class="club-mark">CQAI</div><h3>Founder, Chongqing AI Innovation & Entrepreneurship Club</h3><p>重庆 AI 创享俱乐部 · A community for learning, exchange, and collaborative experimentation in AI.</p><a href="https://github.com/cqai-club" target="_blank" rel="noopener noreferrer">Explore the club on GitHub&nbsp; ↗</a></article>
+        <div class="community-copy"><p><strong>Chongqing AI Innovation & Entrepreneurship Club</strong> is a community initiative I founded to bring people together around practical AI learning, research exchange, and open collaboration. Its work includes community events as well as experiments in accessible AI tools and workflows.</p><p>Selected repositories below represent projects from the broader club community.</p></div>
+      </div>
+      <div class="community-projects">
+        <a class="club-project" href="https://github.com/cqai-club/ebao-studio" target="_blank" rel="noopener noreferrer"><span>Community project</span><h3>e宝工坊</h3><p>An approachable AI digital-worker platform for practical everyday workflows.</p></a>
+        <a class="club-project" href="https://github.com/cqai-club/lingweave" target="_blank" rel="noopener noreferrer"><span>Community project</span><h3>LingWeave · 灵织</h3><p>An AI-powered infinite canvas for creators to explore and organize ideas.</p></a>
+        <a class="club-project" href="https://github.com/cqai-club/cqai-relay" target="_blank" rel="noopener noreferrer"><span>Community project</span><h3>CQAI Relay</h3><p>Community infrastructure for connecting AI model services through a shared gateway.</p></a>
+      </div>
+      <p class="community-footnote">Project cards link to the club’s public GitHub organization; project development is community-led.</p>
+    </div></section>
+
+    <section class="section outputs-section" id="outputs"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Selected scholarly outputs</div><h2>Research, publications & recognition</h2></div><p>Selected peer-reviewed work and scholarly contributions in construction informatics, visual understanding, and AI-enabled practice.</p></div>
+      <div class="outputs-grid"><div class="output-list">
+        <article class="output"><div class="output-kind">Journal · 2025</div><div><h3>Moving Toward Automated Construction Management: An Automated Construction Worker Efficiency Evaluation System</h3><p>Buildings, 15, 2479 · Corresponding author</p></div></article>
+        <article class="output"><div class="output-kind">Journal · 2020</div><div><h3>Manifesting construction activity scenes via image captioning</h3><p>Automation in Construction, 119, 103334 · First author</p></div></article>
+        <article class="output"><div class="output-kind">Book · 2025</div><div><h3>Fundamentals and Applications of Artificial Intelligence for Civil Engineering and Architecture</h3><p>Textbook editor · Chongqing University Press</p></div></article>
+        <article class="output"><div class="output-kind">Book · 2024</div><div><h3>Intelligent Analysis of Visual Scenes in Construction Engineering: Principles and Methods</h3><p>Author · Chongqing University Press</p></div></article>
+        <article class="output"><div class="output-kind">Research · 2022–24</div><div><h3>Management of Construction Visual Big Data from a Scene-Theory Perspective</h3><p>Principal investigator · Fundamental Research Funds for the Central Universities</p></div></article>
+      </div><div class="honors">
+        <article class="honor"><span>Research recognition</span><strong>Second Prize, Shanghai Science and Technology Progress Award</strong><p>Key Technologies and Applications for BIM-Based Integrated Management of Complex Projects · 2017</p></article>
+        <article class="honor"><span>Software</span><strong>YunGo Data Service and Management Software V1.0</strong><p>Software copyright · 2023SR0663303</p></article>
+        <article class="honor"><span>Academic & industry exchange</span><strong>Invited AI training for engineering and real-estate professionals</strong><p>Selected workshops and professional programs · 2025</p></article>
+      </div></div>
+    </div></section>
+
+    <section class="section" id="pathway"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Academic profile</div><h2>Appointments & education</h2></div><p>Academic appointments and formal education, presented separately to make the distinction clear.</p></div>
+      <div class="pathway"><div class="pathway-aside"><p>My training in management science and engineering informs a research practice that works across AI, the built environment, and human–robot systems.</p><div class="industry-note"><strong>Industry engagement</strong><br>Selected consulting and AI training for engineering and public-sector organizations, alongside academic research.</div></div><div class="timeline">
+        <article class="timeline-row"><div class="timeline-date">2021.10 — Present</div><div><h3>Assistant Researcher</h3><div class="timeline-org">Department of Engineering Management, School of Management Science and Real Estate · Chongqing University</div><p>Research and teaching in construction informatics, AI, and intelligent construction; supervision of student innovation projects.</p></div></article>
+        <article class="timeline-row"><div class="timeline-date">2018.09 — 2020.05</div><div><h3>Visiting Scholar</h3><div class="timeline-org">Department of Building and Real Estate · The Hong Kong Polytechnic University</div><p>Research on supply-chain integration and optimization for modular construction.</p></div></article>
+        <article class="timeline-row"><div class="timeline-date">2015.09 — 2021.09</div><div><h3>Ph.D. in Management Science and Engineering</h3><div class="timeline-org">Tongji University · Shanghai, China</div><p>Integrated master's–doctoral program.</p></div></article>
+        <article class="timeline-row"><div class="timeline-date">2011.09 — 2015.06</div><div><h3>B.Eng. in Real Estate Management</h3><div class="timeline-org">Chongqing University · Civil Engineering as a second major</div><p>Graduated first in the major; admitted to graduate study through recommendation.</p></div></article>
+      </div></div>
+    </div></section>
+
+    <section class="contact" id="contact"><div class="contact-row wrap"><div><div class="kicker">Contact</div><h2>Let’s explore intelligence in space.</h2><p>Open to academic exchange and collaboration in spatially embodied intelligence, VLA, WAM, embodied robotics, and AI for the built environment.</p></div><div class="hero-actions contact-actions"><a class="button" href="mailto:liuhuan2021@cqu.edu.cn">Email Huan Liu</a><a class="button light" href="https://github.com/HannahHuanLIU" target="_blank" rel="noopener noreferrer">GitHub&nbsp; ↗</a></div></div></section>
+  </main>
+  <footer><div class="footer-row wrap"><span>© Huan Liu · Chongqing University</span><span>Spatially Embodied Intelligence · Embodied Robotics · VLA / WAM · Editorial imagery: Unsplash</span></div></footer>
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion) return;
+
+      document.body.classList.add('motion-ready');
+      const revealTargets = document.querySelectorAll('.section-head, .research-copy, .agenda-item, .work-card, .student-award, .founder-card, .community-copy, .club-project, .output, .honor, .timeline-row, .contact-row');
+      revealTargets.forEach((element, index) => {
+        element.classList.add('reveal');
+        element.style.setProperty('--reveal-delay', `${(index % 5) * 65}ms`);
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, activeObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              activeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '180px 0px 180px 0px' });
+        revealTargets.forEach(element => observer.observe(element));
+        let revealFrame = 0;
+        const revealPassedContent = () => {
+          revealFrame = 0;
+          const limit = window.innerHeight + 160;
+          revealTargets.forEach(element => {
+            if (element.getBoundingClientRect().top < limit) {
+              element.classList.add('is-visible');
+              observer.unobserve(element);
+            }
+          });
+        };
+        window.addEventListener('scroll', () => {
+          if (!revealFrame) revealFrame = window.requestAnimationFrame(revealPassedContent);
+        }, { passive: true });
+        revealPassedContent();
+      } else {
+        revealTargets.forEach(element => element.classList.add('is-visible'));
+      }
+
+      const canvas = document.querySelector('.hero-canvas');
+      const artCards = [...document.querySelectorAll('.hero-art')];
+      if (canvas && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        canvas.addEventListener('pointermove', event => {
+          const bounds = canvas.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          artCards.forEach(card => {
+            const depth = Number(card.dataset.depth || 0);
+            card.style.setProperty('--dx', `${(x * depth * 22).toFixed(1)}px`);
+            card.style.setProperty('--dy', `${(y * depth * 17).toFixed(1)}px`);
+          });
+        });
+        canvas.addEventListener('pointerleave', () => {
+          artCards.forEach(card => {
+            card.style.setProperty('--dx', '0px');
+            card.style.setProperty('--dy', '0px');
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
